@@ -9,6 +9,10 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+      contents: read
+      issues: write
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
@@ -17,9 +21,6 @@ env:
 jobs:
   build_and_push:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     
     outputs:
       image_tag: ${{ steps.branch_tag.outputs.image_tag }}
@@ -125,10 +126,7 @@ jobs:
             
   build_and_push_portal:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    
+
     outputs:
       image_tag: ${{ steps.branch_tag.outputs.image_tag }}
     
