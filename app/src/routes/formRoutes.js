@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
-const { protectedRoute } = require('@bcgov/citz-imb-sso-express');
+const { protectedRoute } = require('../middleware/integrationAuth');
 const formController = require('../controllers/formController');
 const pdfController = require('../controllers/pdfController');
 
