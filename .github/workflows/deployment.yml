@@ -94,9 +94,6 @@ jobs:
   deploy:
     needs: build_and_push
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
 
     steps:
       - name: Checkout the repository
@@ -128,6 +125,9 @@ jobs:
             
   build_and_push_portal:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     
     outputs:
       image_tag: ${{ steps.branch_tag.outputs.image_tag }}
