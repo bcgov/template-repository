@@ -10,8 +10,9 @@ on:
   workflow_dispatch:
 
 permissions:
-      contents: read
-      issues: write
+  contents: read
+  packages: write
+  pull-requests: write
 
 env:
   REGISTRY: ghcr.io
