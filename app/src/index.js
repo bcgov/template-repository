@@ -4,10 +4,11 @@ const fetch = require('node-fetch');
 const express = require('express');
 const path = require('path');
 const formRoutes = require('./routes/formRoutes');
-const { protectedRoute } = require('@bcgov/citz-imb-sso-express');
+const templateRoutes = require('./routes/templateRoutes');
 const { sso } = require('@bcgov/citz-imb-sso-express');
 const { HTTP_STATUS } = require('./constants');
 const { errorHandler } = require('./middleware/errorHandler');
+const { integrationAuth, protectedRoute } = require('./middleware/integrationAuth');
 
 const app = express();
 const port = process.env.APP_PORT;
@@ -26,6 +27,14 @@ sso(app, {
   },
 });
 
+var RateLimit = require('express-rate-limit');
+var limiter = RateLimit({
+  windowMs: 15 * 60 * 1000, 
+  max: 500, 
+});
+
+app.use(limiter);
+
 app.use((req, res, next) => {
   if (!(req.method === 'GET' && req.path === '/health')) {
     console.log(`Incoming request: ${req.method} ${req.url}`);
@@ -37,6 +46,7 @@ app.get('/health', (_req, res) => {
   res.sendStatus(HTTP_STATUS.OK);
 });
 
+app.use('/api/pdf-templates/form', integrationAuth, templateRoutes);
 app.use('/api', protectedRoute(), formRoutes);
 
 app.use(express.static(path.join(__dirname, '../client/build')));
