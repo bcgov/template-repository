@@ -9,6 +9,11 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: write
+  pull-requests: write
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
@@ -98,7 +103,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install oc CLI
-        uses: redhat-actions/oc-installer@v1
+        uses: redhat-actions/openshift-tools-installer@v3
+        with:
+          oc: '4'
 
       - name: Authenticate with OpenShift 
         uses: redhat-actions/oc-login@v1
@@ -123,8 +130,7 @@ jobs:
             
   build_and_push_portal:
     runs-on: ubuntu-latest
-    
-    
+
     outputs:
       image_tag: ${{ steps.branch_tag.outputs.image_tag }}
     
@@ -205,7 +211,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install oc CLI
-        uses: redhat-actions/oc-installer@v1
+        uses: redhat-actions/openshift-tools-installer@v3
+        with:
+          oc: '4'
 
       - name: Authenticate with OpenShift 
         uses: redhat-actions/oc-login@v1
