@@ -5,11 +5,10 @@ const express = require('express');
 const path = require('path');
 const formRoutes = require('./routes/formRoutes');
 const templateRoutes = require('./routes/templateRoutes');
-const { protectedRoute } = require('@bcgov/citz-imb-sso-express');
 const { sso } = require('@bcgov/citz-imb-sso-express');
 const { HTTP_STATUS } = require('./constants');
 const { errorHandler } = require('./middleware/errorHandler');
-const { integrationAuth } = require('./middleware/integrationAuth');
+const { integrationAuth, protectedRoute } = require('./middleware/integrationAuth');
 
 const app = express();
 const port = process.env.APP_PORT;
