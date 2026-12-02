@@ -104,6 +104,8 @@ jobs:
 
       - name: Install oc CLI
         uses: redhat-actions/openshift-tools-installer@v2
+        with:
+          oc: '4'
 
       - name: Authenticate with OpenShift 
         uses: redhat-actions/oc-login@v1
